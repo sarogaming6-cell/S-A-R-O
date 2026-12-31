@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gift For You ♡</title>
+  <!-- Tailwind CSS for responsive layout & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (script/serif italic), Dancing Script (handwritten letter), Quicksand (rounded sans UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;1,600;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-blush: #fff0f3;
+      --bg-blush-deep: #ffe0e9;
+      --card-white: #ffffff;
+      --border-pink: #f4a4b8;
+      --accent-berry: #d8436d;
+      --accent-rose: #ec6b8f;
+      --accent-soft: #ffeff3;
+      --text-main: #5c3a44;
+      --text-muted: #9a6b78;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at top left, #fff5f7 0%, #ffe6ee 55%, #ffd9e6 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Typography helpers */
+    .font-display {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .font-letter {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Main dashed gift card */
+    .gift-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px dashed var(--border-pink);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(216, 67, 109, 0.12), 0 4px 12px rgba(216, 67, 109, 0.06);
+      width: 100%;
+      max-width: 420px;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Subtle floating background hearts */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(236, 107, 143, 0.25);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Screen transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Passcode inputs */
+    .pin-input {
+      width: 56px;
+      height: 66px;
+      border-radius: 16px;
+      border: 2px solid #f5b8c8;
+      background: #fff9fb;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-berry);
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(216, 67, 109, 0.06);
+    }
+
+    .pin-input:focus {
+      border-color: var(--accent-berry);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(216, 67, 109, 0.16);
+    }
+
+    /* Gentle shake animation for wrong passcode */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    /* Soft pill buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 28px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f07d9e 0%, #d8436d 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(216, 67, 109, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(216, 67, 109, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--accent-berry);
+      border: 1.5px solid #f0a4b9;
+      box-shadow: 0 4px 10px rgba(216, 67, 109, 0.08);
+    }
+
+    .btn-outline:hover {
+      background: #fff3f6;
+      border-color: var(--accent-berry);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline:active {
+      transform: scale(0.97);
+    }
+
+    /* Gift Menu cards */
+    .menu-card {
+      background: #ffffff;
+      border: 1.5px solid #f8c6d4;
+      border-radius: 20px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 16px rgba(216, 67, 109, 0.07);
+    }
+
+    .menu-card:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(216, 67, 109, 0.14);
+      background: #fffafd;
+    }
+
+    .menu-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Polaroid photo cards */
+    .polaroid {
+      background: #ffffff;
+      border: 1px solid #f6d3dd;
+      border-radius: 14px;
+      padding: 8px 8px 14px;
+      box-shadow: 0 10px 22px rgba(216, 67, 109, 0.12);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.06) !important;
+      z-index: 10;
+      box-shadow: 0 16px 30px rgba(216, 67, 109, 0.2);
+    }
+
+    .polaroid-tag {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffe0e9;
+      color: var(--accent-berry);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      border: 1px solid #f5b4c6;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(216, 67, 109, 0.1);
+    }
+
+    /* Tulip note bubbles */
+    .note-bubble {
+      background: #fff8fa;
+      border: 1px solid #f7c5d3;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      line-height: 1.3;
+      color: var(--text-main);
+      box-shadow: 0 4px 10px rgba(216, 67, 109, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .note-bubble:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      border-color: var(--accent-rose);
+    }
+
+    /* Lined stationery card for Love Letter */
+    .letter-paper {
+      background-color: #fffcfd;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        #f9dde5 28px
+      );
+      border: 1.5px solid #f5c0cf;
+      border-left: 4px solid #f08ca8;
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: left;
+      width: 100%;
+      max-height: 330px;
+      overflow-y: auto;
+      box-shadow: inset 0 2px 8px rgba(216, 67, 109, 0.04);
+    }
+
+    .letter-paper::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-paper::-webkit-scrollbar-thumb {
+      background: #f3b2c4;
+      border-radius: 9999px;
+    }
+
+    /* Floating music notes animation */
+    @keyframes noteBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.6; }
+      50% { transform: translateY(-8px) rotate(8deg); opacity: 1; }
+    }
+
+    .note-float {
+      animation: noteBob 2.2s ease-in-out infinite;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde2ea;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f38aa8, #d8436d);
+      border-radius: 9999px;
+      transition: width 0.2s linear;
+    }
+
+    /* Floating bottom-right music toggle button */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #f0a4b9;
+      color: var(--accent-berry);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(216, 67, 109, 0.18);
+      cursor: pointer;
+      z-index: 50;
+      transition: all 0.25s ease;
+    }
+
+    .music-fab:hover {
+      transform: scale(1.08);
+      border-color: var(--accent-berry);
+    }
+
+    .music-fab.playing {
+      background: linear-gradient(135deg, #f07d9e, #d8436d);
+      color: #ffffff;
+      border-color: transparent;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236, 107, 143, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(236, 107, 143, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background hearts -->
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <!-- Main Gift Container -->
+  <main class="gift-card z-10" id="giftCard">
+
+    <!-- ========================================
+         1. SECRET DATE LOCK SCREEN
+         ======================================== -->
+    <section id="screen-lock" class="screen active visible">
+      <!-- Heart-Padlock SVG -->
+      <div class="mb-4 text-[#d8436d]">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 28V20C20 13.3726 25.3726 8 32 8C38.6274 8 44 13.3726 44 20V28" stroke="#d8436d" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="13" y="27" width="38" height="29" rx="9" fill="#fff0f3" stroke="#d8436d" stroke-width="3.5"/>
+          <path d="M32 46.5C32 46.5 23.5 41.2 23.5 36.2C23.5 33.6 25.5 31.8 27.9 31.8C29.6 31.8 31.1 32.8 32 34.2C32.9 32.8 34.4 31.8 36.1 31.8C38.5 31.8 40.5 33.6 40.5 36.2C40.5 41.2 32 46.5 32 46.5Z" fill="#ec6b8f"/>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-3xl font-bold text-[#d8436d] mb-1">enter a secret date</h1>
+      <p class="text-sm text-[#9a6b78] mb-7">a date only we know ♡</p>
+
+      <!-- 4-Digit Passcode Boxes -->
+      <div id="pinContainer" class="flex items-center justify-center gap-3 mb-5">
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-input" aria-label="Digit 1" placeholder="–" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-input" aria-label="Digit 2" placeholder="–" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-input" aria-label="Digit 3" placeholder="–" />
+        <input type="tel" inputmode="numeric" maxlength="1" class="pin-input" aria-label="Digit 4" placeholder="–" />
+      </div>
+
+      <!-- Wrong Code Error Card (hidden by default) -->
+      <div id="errorCard" class="hidden w-full max-w-[220px] bg-[#fff5f8] border border-[#f5b4c6] rounded-2xl p-3 mb-5 shadow-sm">
+        <div class="text-3xl mb-1" id="errorEmoji">😿💔</div>
+        <p class="text-xs font-bold text-[#d8436d]" id="errorMessage">no babee!</p>
+      </div>
+
+      <button id="unlockBtn" class="btn-pill btn-primary mt-1">
+        <span>UNLOCK ♡</span>
+      </button>
+    </section>
+
+    <!-- ========================================
+         2. WELCOME SCREEN
+         ======================================== -->
+    <section id="screen-welcome" class="screen">
+      <!-- Cute Pastel Cat-with-Heart SVG Card -->
+      <div class="w-28 h-28 rounded-3xl bg-[#fff3f7] border-2 border-[#f8c6d4] flex items-center justify-center mb-5 shadow-sm">
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ears -->
+          <path d="M26 36L20 14L40 28Z" fill="#ffffff" stroke="#d8436d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M74 36L80 14L60 28Z" fill="#ffffff" stroke="#d8436d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M27 32L24 20L35 28Z" fill="#ffc2d4"/>
+          <path d="M73 32L76 20L65 28Z" fill="#ffc2d4"/>
+          <!-- Head -->
+          <ellipse cx="50" cy="54" rx="34" ry="28" fill="#ffffff" stroke="#d8436d" stroke-width="3"/>
+          <!-- Bow -->
+          <path d="M68 25C63 19 56 22 61 28C63 30 67 28 68 25Z" fill="#ff8fab" stroke="#d8436d" stroke-width="2"/>
+          <path d="M68 25C73 19 80 22 75 28C73 30 69 28 68 25Z" fill="#ff8fab" stroke="#d8436d" stroke-width="2"/>
+          <circle cx="68" cy="25" r="3.5" fill="#d8436d"/>
+          <!-- Eyes & Blush -->
+          <circle cx="36" cy="52" r="3.5" fill="#5c3a44"/>
+          <circle cx="64" cy="52" r="3.5" fill="#5c3a44"/>
+          <ellipse cx="29" cy="60" rx="5.5" ry="3" fill="#ffc2d4" opacity="0.8"/>
+          <ellipse cx="71" cy="60" rx="5.5" ry="3" fill="#ffc2d4" opacity="0.8"/>
+          <!-- Nose & Smile -->
+          <path d="M47 56C47 54.5 53 54.5 53 56C53 58 50 60 50 60C50 60 47 58 47 56Z" fill="#f07d9e"/>
+          <path d="M44 63C46 66 49 66 50 63C51 66 54 66 56 63" stroke="#d8436d" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Held Heart -->
+          <path d="M50 92C50 92 34 82 34 73C34 68 38 65 42 65C45.5 65 48.5 67.5 50 70C51.5 67.5 54.5 65 58 65C62 65 66 68 66 73C66 82 50 92 50 92Z" fill="#ec6b8f" stroke="#d8436d" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <p class="text-sm font-medium text-[#9a6b78] tracking-wide mb-0.5">Hello</p>
+      <h2 class="font-display text-4xl font-bold text-[#d8436d] mb-2">My Love!</h2>
+      <p class="text-sm text-[#7f5360] mb-6" id="welcomeSubtitle">would you like to open your gift?</p>
+
+      <!-- Playful message box for 'No Thanks' -->
+      <p id="noThanksNote" class="hidden text-xs font-semibold text-[#d8436d] bg-[#fff0f4] border border-[#f6c1d0] px-4 py-2 rounded-full mb-4"></p>
+
+      <div class="flex flex-col gap-3 w-full max-w-[200px]">
+        <button id="yesBtn" class="btn-pill btn-primary w-full">YES PLEASE</button>
+        <button id="noBtn" class="btn-pill btn-outline w-full">NO THANKS</button>
+      </div>
+    </section>
+
+    <!-- ========================================
+         3. PICK A GIFT MENU
+         ======================================== -->
+    <section id="screen-menu" class="screen">
+      <h2 class="font-display text-3xl font-bold text-[#d8436d] mb-1">pick a gift</h2>
+      <p class="text-xs text-[#9a6b78] mb-6">choose one to open ↓</p>
+
+      <div class="grid grid-cols-2 gap-3.5 w-full mb-7">
+        <!-- Card 1: Captured Memories -->
+        <button class="menu-card" data-target="screen-memories">
+          <div class="w-14 h-14 rounded-2xl bg-[#fff0f4] flex items-center justify-center text-2xl">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="13" width="36" height="26" rx="6" fill="#ffd9e5" stroke="#d8436d" stroke-width="2.5"/>
+              <path d="M16 13L19 8H29L32 13" stroke="#d8436d" stroke-width="2.5" stroke-linejoin="round" fill="#fff"/>
+              <circle cx="24" cy="26" r="8" fill="#fff" stroke="#d8436d" stroke-width="2.5"/>
+              <circle cx="24" cy="26" r="3.5" fill="#ec6b8f"/>
+              <circle cx="36" cy="19" r="2" fill="#d8436d"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#5c3a44]">Captured Memories</span>
+        </button>
+
+        <!-- Card 2: Virtual Flowers -->
+        <button class="menu-card" data-target="screen-flowers">
+          <div class="w-14 h-14 rounded-2xl bg-[#fff0f4] flex items-center justify-center text-2xl">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <path d="M24 25V42" stroke="#5fa87f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 36C18 35 15 30 15 26C19 26 22 29 24 34" fill="#8ad1a8" stroke="#5fa87f" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M24 34C30 33 33 28 33 24C29 24 26 27 24 32" fill="#8ad1a8" stroke="#5fa87f" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M15 17C15 10 20 7 24 14C28 7 33 10 33 17C33 24 28 27 24 27C20 27 15 24 15 17Z" fill="#ff8fab" stroke="#d8436d" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#5c3a44]">Virtual Flowers</span>
+        </button>
+
+        <!-- Card 3: our song -->
+        <button class="menu-card" data-target="screen-song">
+          <div class="w-14 h-14 rounded-2xl bg-[#fff0f4] flex items-center justify-center text-2xl">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <path d="M11 27V22C11 14.8 16.8 9 24 9C31.2 9 37 14.8 37 22V27" stroke="#d8436d" stroke-width="3" stroke-linecap="round"/>
+              <rect x="8" y="24" width="8" height="14" rx="4" fill="#ff8fab" stroke="#d8436d" stroke-width="2.2"/>
+              <rect x="32" y="24" width="8" height="14" rx="4" fill="#ff8fab" stroke="#d8436d" stroke-width="2.2"/>
+              <path d="M24 26C24 26 19 22.8 19 19.6C19 18 20.3 16.8 21.8 16.8C22.8 16.8 23.6 17.4 24 18.2C24.4 17.4 25.2 16.8 26.2 16.8C27.7 16.8 29 18 29 19.6C29 22.8 24 26 24 26Z" fill="#ec6b8f"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#5c3a44]">our song</span>
+        </button>
+
+        <!-- Card 4: Love Letter -->
+        <button class="menu-card" data-target="screen-letter">
+          <div class="w-14 h-14 rounded-2xl bg-[#fff0f4] flex items-center justify-center text-2xl">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="7" y="13" width="34" height="24" rx="5" fill="#fff" stroke="#d8436d" stroke-width="2.5"/>
+              <path d="M8 15L24 27L40 15" stroke="#d8436d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 25C24 25 19.5 22.2 19.5 19.5C19.5 18 20.7 17 22 17C22.9 17 23.6 17.5 24 18.2C24.4 17.5 25.1 17 26 17C27.3 17 28.5 18 28.5 19.5C28.5 22.2 24 25 24 25Z" fill="#ec6b8f"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#5c3a44]">Love Letter</span>
+        </button>
+      </div>
+
+      <button class="btn-pill btn-outline" data-target="screen-welcome">RETURN</button>
+    </section>
+
+    <!-- ========================================
+         4. CAPTURED MEMORIES SCREEN
+         ======================================== -->
+    <section id="screen-memories" class="screen">
+      <!-- Mini camera badge -->
+      <div class="w-14 h-14 rounded-2xl bg-[#fff0f4] border border-[#f8c6d4] flex items-center justify-center mb-5 shadow-sm text-2xl">
+        📸
+      </div>
+
+      <!-- 3 Polaroid tilted cards (populated from CONFIG) -->
+      <div id="polaroidGrid" class="grid grid-cols-3 gap-2.5 w-full mb-7 items-center"></div>
+
+      <h2 class="font-display text-3xl font-bold text-[#d8436d] mb-5">our memories</h2>
+      <button class="btn-pill btn-outline" data-target="screen-menu">RETURN</button>
+    </section>
+
+    <!-- ========================================
+         5. VIRTUAL FLOWERS SCREEN
+         ======================================== -->
+    <section id="screen-flowers" class="screen">
+      <div class="w-full space-y-2.5 mb-5">
+        <!-- Top row notes -->
+        <div class="grid grid-cols-2 gap-2" id="notesTop"></div>
+
+        <!-- Center row with tulip bouquet -->
+        <div class="grid grid-cols-3 gap-2 items-center">
+          <div class="flex flex-col gap-2" id="notesLeft"></div>
+
+          <!-- Central Tulip Card -->
+          <div class="bg-[#fff5f8] border-2 border-[#f6c1d0] rounded-2xl p-2 flex flex-col items-center justify-center shadow-sm">
+            <svg width="58" height="68" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stems -->
+              <path d="M40 42V84" stroke="#5fa87f" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M27 46C27 64 38 72 40 84" stroke="#5fa87f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M53 46C53 64 42 72 40 84" stroke="#5fa87f" stroke-width="3" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <path d="M40 72C26 69 21 58 21 50C29 50 35 58 40 68" fill="#8ad1a8" stroke="#5fa87f" stroke-width="2"/>
+              <path d="M40 70C54 67 59 56 59 48C51 48 45 56 40 66" fill="#8ad1a8" stroke="#5fa87f" stroke-width="2"/>
+              <!-- Left Tulip -->
+              <path d="M18 35C18 26 24 22 27 30C30 22 36 26 36 35C36 43 31 46 27 46C23 46 18 43 18 35Z" fill="#ffb3c6" stroke="#d8436d" stroke-width="2"/>
+              <!-- Right Tulip -->
+              <path d="M44 35C44 26 50 22 53 30C56 22 62 26 62 35C62 43 57 46 53 46C49 46 44 43 44 35Z" fill="#ffb3c6" stroke="#d8436d" stroke-width="2"/>
+              <!-- Center Tulip -->
+              <path d="M29 27C29 14 36 9 40 19C44 9 51 14 51 27C51 38 45 43 40 43C35 43 29 38 29 27Z" fill="#ff7597" stroke="#d8436d" stroke-width="2.5"/>
+              <!-- Ribbon -->
+              <path d="M31 76H49" stroke="#ec6b8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="40" cy="76" r="3" fill="#d8436d"/>
+            </svg>
+            <span class="text-[10px] font-bold tracking-widest text-[#d8436d] mt-1">TULIP</span>
+            <span class="text-[9px] text-[#9a6b78] leading-tight mt-0.5">just like you — rare &amp; beautiful</span>
+          </div>
+
+          <div class="flex flex-col gap-2" id="notesRight"></div>
+        </div>
+
+        <!-- Bottom row notes -->
+        <div class="grid grid-cols-2 gap-2" id="notesBottom"></div>
+      </div>
+
+      <h2 class="font-display text-3xl font-bold text-[#d8436d] mb-4">For you</h2>
+      <button class="btn-pill btn-outline" data-target="screen-menu">RETURN</button>
+    </section>
+
+    <!-- ========================================
+         6. OUR SONG SCREEN
+         ======================================== -->
+    <section id="screen-song" class="screen">
+      <p class="font-display text-base text-[#9a6b78] mb-4">this song always makes me think of you</p>
+
+      <!-- Square Album Art Card -->
+      <div class="relative w-44 h-44 rounded-3xl bg-gradient-to-br from-[#ffe3ec] to-[#ffc9da] border-2 border-[#f5b4c6] shadow-md flex items-center justify-center mb-5">
+        <span class="note-float absolute top-4 left-5 text-[#d8436d] text-lg" style="animation-delay:0s">♪</span>
+        <span class="note-float absolute top-6 right-5 text-[#ec6b8f] text-xl" style="animation-delay:0.6s">♫</span>
+        <span class="note-float absolute bottom-5 right-6 text-[#d8436d] text-sm" style="animation-delay:1.1s">♡</span>
+
+        <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Headphones band -->
+          <path d="M22 50C22 32 34.5 20 50 20C65.5 20 78 32 78 50" stroke="#d8436d" stroke-width="6" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="50" cy="56" r="24" fill="#ffffff" stroke="#d8436d" stroke-width="3"/>
+          <!-- Ears -->
+          <path d="M33 39L29 26L41 34Z" fill="#ffffff" stroke="#d8436d" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M67 39L71 26L59 34Z" fill="#ffffff" stroke="#d8436d" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Headphones cups -->
+          <rect x="16" y="45" width="12" height="22" rx="6" fill="#ff7597" stroke="#d8436d" stroke-width="2.5"/>
+          <rect x="72" y="45" width="12" height="22" rx="6" fill="#ff7597" stroke="#d8436d" stroke-width="2.5"/>
+          <!-- Happy closed eyes -->
+          <path d="M38 55C40 52 43 52 45 55" stroke="#5c3a44" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M55 55C57 52 60 52 62 55" stroke="#5c3a44" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="36" cy="61" rx="4" ry="2.2" fill="#ffc2d4"/>
+          <ellipse cx="64" cy="61" rx="4" ry="2.2" fill="#ffc2d4"/>
+          <path d="M48 61C48 59.8 52 59.8 52 61C52 62.3 50 63.6 50 63.6C50 63.6 48 62.3 48 61Z" fill="#ec6b8f"/>
+        </svg>
+      </div>
+
+      <!-- Mini Audio Player Card -->
+      <div class="w-full max-w-[290px] bg-[#fff7fa] border border-[#f5c0cf] rounded-2xl p-4 mb-5 shadow-sm">
+        <button id="playPauseBtn" class="w-11 h-11 rounded-full bg-gradient-to-br from-[#f07d9e] to-[#d8436d] text-white flex items-center justify-center mx-auto mb-2 shadow-md hover:scale-105 active:scale-95 transition">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+          </svg>
+        </button>
+
+        <p class="text-sm font-bold text-[#d8436d] leading-tight" id="songTitle">our song</p>
+        <p class="text-[11px] text-[#9a6b78] mb-3" id="songSubtitle">for you ♫</p>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="text-[10px] italic text-[#9a6b78] mt-2.5">every lyric feels like us ♡</p>
+      </div>
+
+      <h2 class="font-display text-3xl font-bold text-[#d8436d] mb-4">our song</h2>
+      <button class="btn-pill btn-outline" data-target="screen-menu">RETURN</button>
+    </section>
+
+    <!-- ========================================
+         7. LOVE LETTER SCREEN
+         ======================================== -->
+    <section id="screen-letter" class="screen">
+      <!-- Lined Stationery Card -->
+      <div class="letter-paper mb-5">
+        <p class="font-letter text-2xl font-bold text-[#d8436d] mb-2" id="letterGreeting">To my beloved,</p>
+        <div class="font-letter text-xl leading-[28px] text-[#5c3a44] space-y-3 whitespace-pre-line" id="letterBody"></div>
+        <div class="text-right mt-5">
+          <p class="font-letter text-lg text-[#7f5360]" id="letterSignOff">I love you always,</p>
+          <p class="font-letter text-2xl font-bold text-[#d8436d]" id="letterSignature">Your love ♡</p>
+        </div>
+      </div>
+
+      <h2 class="font-display text-3xl font-bold text-[#d8436d] mb-4">a letter</h2>
+      <button class="btn-pill btn-outline" data-target="screen-menu">RETURN</button>
+    </section>
+
+  </main>
+
+  <!-- Floating Circular Music Toggle Button (bottom-right) -->
+  <button id="musicFab" class="music-fab" aria-label="Toggle music" title="Play / Pause Music">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <script>
+    /**
+     * =========================================================================
+     * ✏️ EASY CUSTOMIZATION CONFIG — Edit everything here in 2 minutes!
+     * =========================================================================
+     */
+    const CONFIG = {
+      // 1. Secret 4-digit passcode (e.g. anniversary MMDD like "0418" or "1111")
+      passcode: "1919",
+
+      // 2. Wrong passcode message
+      wrongCodeMessage: "no babee! try again",
+
+      // 3. Polaroid photo cards (replace `imageUrl` with your real photo links!)
+      //    Leave `imageUrl: ""` to show the cute built-in pastel placeholder.
+      memories: [
+        {
+          label: "always",
+          rotation: "-6deg",
+          imageUrl: "",
+          gradient: "linear-gradient(135deg, #ffd6e0 0%, #ffacc5 100%)",
+          caption: "us ♡"
+        },
+        {
+          label: "mine",
+          rotation: "1deg",
+          imageUrl: "",
+          gradient: "linear-gradient(135deg, #ffe5ec 0%, #ffc2d4 100%)",
+          caption: "forever"
+        },
+        {
+          label: "♡",
+          rotation: "6deg",
+          imageUrl: "",
+          gradient: "linear-gradient(135deg, #ffc8dd 0%, #ffafcc 100%)",
+          caption: "my fav"
+        }
+      ],
+
+      // 4. Eight sweet compliment notes around the virtual tulip bouquet
+      flowerNotes: [
+        "I love you and every little thing about you",
+        "I get lost in your eyes; nothing else compares",
+        "Everything sweet and beautiful reminds me of you",
+        "The heart and warmth of my home",
+        "My whole world and everything in it",
+        "Always on my mind",
+        "My favorite person",
+        "Forever yours"
+      ],
+
+      // 5. Song info & optional MP3 URL
+      songTitle: "our song",
+      songSubtitle: "for you ♫",
+      // Optional: Drop a direct MP3 URL here (e.g. "https://example.com/song.mp3").
+      // If left empty (""), the built-in gentle Web Audio API romantic melody will play!
+      audioUrl: "",
+
+      // 6. Love letter text
+      letterGreeting: "To my beloved,",
+      letterBody: `Every day with you feels like a soft dream I never want to wake up from. Thank you for filling my life with so much warmth, laughter, and quiet happiness.\n\nNo matter where life takes us, you will always be my favorite place to return to. I'm endlessly grateful that out of everyone in the world, I get to love you.`,
+      letterSignOff: "I love you always,",
+      letterSignature: "Your love ♡"
+    };
+
+    /**
+     * =========================================================================
+     * APP LOGIC & INTERACTIONS
+     * =========================================================================
+     */
+
+    // Floating background hearts
+    (function initHearts() {
+      const container = document.getElementById("floatingHearts");
+      const symbols = ["♡", "♥", "❀", "·"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "heart-float";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (12 + Math.random() * 16) + "px";
+        el.style.animationDuration = (9 + Math.random() * 10) + "s";
+        el.style.animationDelay = (Math.random() * 8) + "s";
+        container.appendChild(el);
+      }
+    })();
+
+    // Populate Memories Polaroids
+    (function renderMemories() {
+      const grid = document.getElementById("polaroidGrid");
+      grid.innerHTML = CONFIG.memories.map((m) => {
+        const photoInner = m.imageUrl
+          ? `<img src="${m.imageUrl}" alt="${m.label}" class="w-full h-24 object-cover rounded-lg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+             <div style="display:none;background:${m.gradient}" class="w-full h-24 rounded-lg items-center justify-center text-white font-display text-sm">${m.caption}</div>`
+          : `<div style="background:${m.gradient}" class="w-full h-24 rounded-lg flex flex-col items-center justify-center text-[#d8436d]">
+               <span class="text-xl mb-0.5">♡</span>
+               <span class="text-[10px] font-bold tracking-wide">${m.caption}</span>
+             </div>`;
+        return `
+          <div class="polaroid" style="transform: rotate(${m.rotation})">
+            <span class="polaroid-tag">${m.label}</span>
+            ${photoInner}
+            <div class="text-center text-[#e04870] text-sm mt-2 leading-none">♥</div>
+          </div>
+        `;
+      }).join("");
+    })();
+
+    // Populate Flower Notes
+    (function renderFlowerNotes() {
+      const n = CONFIG.flowerNotes;
+      const bubble = (text) => `<div class="note-bubble">${text}</div>`;
+      document.getElementById("notesTop").innerHTML = bubble(n[0]) + bubble(n[1]);
+      document.getElementById("notesLeft").innerHTML = bubble(n[2]) + bubble(n[3]);
+      document.getElementById("notesRight").innerHTML = bubble(n[4]) + bubble(n[5]);
+      document.getElementById("notesBottom").innerHTML = bubble(n[6]) + bubble(n[7]);
+    })();
+
+    // Populate Song & Letter
+    document.getElementById("songTitle").textContent = CONFIG.songTitle;
+    document.getElementById("songSubtitle").textContent = CONFIG.songSubtitle;
+    document.getElementById("letterGreeting").textContent = CONFIG.letterGreeting;
+    document.getElementById("letterBody").textContent = CONFIG.letterBody;
+    document.getElementById("letterSignOff").textContent = CONFIG.letterSignOff;
+    document.getElementById("letterSignature").textContent = CONFIG.letterSignature;
+
+    // Smooth Screen Navigation
+    let currentScreenId = "screen-lock";
+    function showScreen(targetId) {
+      if (targetId === currentScreenId) return;
+      const prev = document.getElementById(currentScreenId);
+      const next = document.getElementById(targetId);
+      if (!prev || !next) return;
+
+      prev.classList.remove("visible");
+      setTimeout(() => {
+        prev.classList.remove("active");
+        next.classList.add("active");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            next.classList.add("visible");
+          });
+        });
+        currentScreenId = targetId;
+      }, 240);
+    }
+
+    // Bind navigation buttons with data-target
+    document.querySelectorAll("[data-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showScreen(btn.getAttribute("data-target"));
+      });
+    });
+
+    // Lock Screen Passcode Logic
+    const pinInputs = Array.from(document.querySelectorAll(".pin-input"));
+    const pinContainer = document.getElementById("pinContainer");
+    const errorCard = document.getElementById("errorCard");
+    const errorMessage = document.getElementById("errorMessage");
+
+    pinInputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        const val = e.target.value.replace(/\D/g, "");
+        e.target.value = val.slice(0, 1);
+        errorCard.classList.add("hidden");
+        if (val && idx < pinInputs.length - 1) {
+          pinInputs[idx + 1].focus();
+        }
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          pinInputs[idx - 1].focus();
+        } else if (e.key === "Enter") {
+          attemptUnlock();
+        }
+      });
+    });
+
+    function attemptUnlock() {
+      const entered = pinInputs.map((i) => i.value).join("");
+      if (entered === CONFIG.passcode) {
+        errorCard.classList.add("hidden");
+        showScreen("screen-welcome");
+      } else {
+        errorMessage.textContent = CONFIG.wrongCodeMessage;
+        errorCard.classList.remove("hidden");
+        pinContainer.classList.remove("shake");
+        void pinContainer.offsetWidth; // restart animation
+        pinContainer.classList.add("shake");
+        pinInputs.forEach((i) => (i.value = ""));
+        pinInputs[0].focus();
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", attemptUnlock);
+
+    // Welcome Screen Playful 'NO THANKS' Button
+    let noClicks = 0;
+    const noMessages = [
+      "are you sure? it's really cute 🥺",
+      "pretty please? I made it just for you!",
+      "okay okay, just click YES PLEASE ♡"
+    ];
+    const noBtn = document.getElementById("noBtn");
+    const noNote = document.getElementById("noThanksNote");
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      showScreen("screen-menu");
+    });
+
+    noBtn.addEventListener("click", () => {
+      noNote.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+      noNote.classList.remove("hidden");
+      noClicks++;
+      if (noClicks >= 2) {
+        noBtn.textContent = "OKAY, YES PLEASE ♡";
+        noBtn.onclick = () => showScreen("screen-menu");
+      }
+    });
+
+    /**
+     * =========================================================================
+     * AUDIO ENGINE — Supports custom MP3 or built-in Web Audio API melody
+     * =========================================================================
+     */
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const musicFab = document.getElementById("musicFab");
+    const progressFill = document.getElementById("progressFill");
+
+    let isPlaying = false;
+    let audioEl = null;
+    let audioCtx = null;
+    let synthTimer = null;
+    let progressTimer = null;
+    let stepIndex = 0;
+
+    // Gentle romantic music-box melody frequencies (C major / F / G)
+    const melody = [
+      523.25, 659.25, 783.99, 659.25,
+      698.46, 523.25, 440.00, 523.25,
+      587.33, 659.25, 783.99, 659.25,
+      523.25, 392.00, 440.00, 523.25
+    ];
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    function updateAudioUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+        musicFab.classList.add("playing");
+      } else {
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+        musicFab.classList.remove("playing");
+      }
+    }
+
+    function toggleMusic() {
+      if (CONFIG.audioUrl) {
+        if (!audioEl) {
+          audioEl = new Audio(CONFIG.audioUrl);
+          audioEl.loop = true;
+          audioEl.addEventListener("timeupdate", () => {
+            if (audioEl.duration) {
+              progressFill.style.width = (audioEl.currentTime / audioEl.duration) * 100 + "%";
+            }
+          });
+        }
+        if (isPlaying) {
+          audioEl.pause();
+          updateAudioUI(false);
+        } else {
+          audioEl.play().catch(() => {});
+          updateAudioUI(true);
+        }
+        return;
+      }
+
+      // Built-in Web Audio API gentle melody
+      if (isPlaying) {
+        clearInterval(synthTimer);
+        clearInterval(progressTimer);
+        updateAudioUI(false);
+      } else {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          updateAudioUI(true);
+          playChime(melody[stepIndex % melody.length]);
+          stepIndex++;
+          synthTimer = setInterval(() => {
+            playChime(melody[stepIndex % melody.length]);
+            stepIndex++;
+          }, 560);
+
+          progressTimer = setInterval(() => {
+            const pct = ((stepIndex % melody.length) / melody.length) * 100;
+            progressFill.style.width = pct + "%";
+          }, 280);
+        } catch (err) {
+          console.error("Audio playback unavailable:", err);
+        }
+      }
+    }
+
+    playPauseBtn.addEventListener("click", toggleMusic);
+    musicFab.addEventListener("click", toggleMusic);
+  </script>
+</body>
+</html>
